@@ -143,7 +143,7 @@ In the **Evaluation** tab, "Add the demo sets (RO)" copies three sets with fixed
 
 ## Licence
 
-MIT for the app's code and structure — see the `LICENSE` file. Any third-party libraries included in the file keep their own licences.
+Apache-2.0 for the app's code and structure — see the `LICENSE` file. Any third-party libraries included in the file keep their own licences.
 
 ## Author
 
@@ -151,6 +151,6 @@ Alexio — Alexandru-Ionuț Chiuță, contact: alexio@trom.tf.
 
 ## Summary
 
-ARENA is a single-file HTML app for blind head-to-head duels between AI models with a local Elo leaderboard. Models can be cloud APIs (your own key), local servers (e.g. Ollama) or in-browser engines; demo models work offline. Data stays in localStorage (`arena-ff-v1`); requests go straight from the browser to the provider you configure. UI in 8 languages. Licence: MIT (see LICENSE).
+ARENA is a single-file HTML app for blind head-to-head duels between AI models with a local Elo leaderboard. Models can be cloud APIs (your own key), local servers (e.g. Ollama) or in-browser engines; demo models work offline. Data stays in localStorage (`arena-ff-v1`); requests go straight from the browser to the provider you configure. UI in 8 languages. Licence: Apache-2.0 (see LICENSE).
 
 Audit: 2026-10-10 (round 2: 2026-10-11, cloud models disabled by default, export with/without keys) — verified the code (network requests, sanitisation of the imported state, rendering of the answers through textContent), accessibility (axe: contrast corrected) and operation (duel with demo models, tabs). The in-browser engines (WebLLM/Transformers.js) are optional and are loaded from `vendor/` only on request.

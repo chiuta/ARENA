@@ -113,7 +113,7 @@ Laden Sie `index.html` herunter und öffnen Sie sie in einem Browser. Die Demo-M
 
 ## Lizenz
 
-MIT für den Code und die Struktur der Anwendung — siehe Datei `LICENSE`. Etwaige in der Datei enthaltene Bibliotheken Dritter behalten ihre eigenen Lizenzen.
+Apache-2.0 für den Code und die Struktur der Anwendung — siehe Datei `LICENSE`. Etwaige in der Datei enthaltene Bibliotheken Dritter behalten ihre eigenen Lizenzen.
 
 ## Autor
 
@@ -121,6 +121,6 @@ Alexio — Alexandru-Ionuț Chiuță, Kontakt: alexio@trom.tf.
 
 ## Zusammenfassung
 
-ARENA ist eine HTML-Anwendung in einer einzigen Datei für blinde Direktduelle zwischen KI-Modellen mit einer lokalen Elo-Rangliste. Die Modelle können Cloud-APIs (Ihr eigener Schlüssel), lokale Server (z. B. Ollama) oder Engines im Browser sein; Demo-Modelle funktionieren offline. Die Daten bleiben im localStorage (`arena-ff-v1`); Anfragen gehen direkt vom Browser an den von Ihnen konfigurierten Anbieter. Oberfläche in 8 Sprachen. Lizenz: MIT (siehe LICENSE).
+ARENA ist eine HTML-Anwendung in einer einzigen Datei für blinde Direktduelle zwischen KI-Modellen mit einer lokalen Elo-Rangliste. Die Modelle können Cloud-APIs (Ihr eigener Schlüssel), lokale Server (z. B. Ollama) oder Engines im Browser sein; Demo-Modelle funktionieren offline. Die Daten bleiben im localStorage (`arena-ff-v1`); Anfragen gehen direkt vom Browser an den von Ihnen konfigurierten Anbieter. Oberfläche in 8 Sprachen. Lizenz: Apache-2.0 (siehe LICENSE).
 
 Audit: 2026-10-10 (Runde 2: 2026-10-11, Cloud-Modelle standardmäßig deaktiviert, Export mit/ohne Schlüssel) — geprüft wurden der Code (Netzwerkanfragen, Bereinigung des importierten Zustands, Darstellung der Antworten über textContent), die Barrierefreiheit (axe: Kontrast korrigiert) und die Funktion (Duell mit Demo-Modellen, Reiter). Die Engines im Browser (WebLLM/Transformers.js) sind optional und werden nur auf Anfrage aus `vendor/` geladen.

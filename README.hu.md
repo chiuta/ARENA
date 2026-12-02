@@ -113,7 +113,7 @@ Töltsd le az `index.html` fájlt, és nyisd meg böngészőben. A demómodellek
 
 ## Licenc
 
-MIT az alkalmazás kódjára és szerkezetére — lásd a `LICENSE` fájlt. A fájlba foglalt esetleges harmadik féltől származó könyvtárak megtartják saját licenceiket.
+Apache-2.0 az alkalmazás kódjára és szerkezetére — lásd a `LICENSE` fájlt. A fájlba foglalt esetleges harmadik féltől származó könyvtárak megtartják saját licenceiket.
 
 ## Szerző
 
@@ -121,6 +121,6 @@ Alexio — Alexandru-Ionuț Chiuță, kapcsolat: alexio@trom.tf.
 
 ## Összefoglaló
 
-Az ARENA egy egyfájlos HTML-alkalmazás MI-modellek közötti vak, közvetlen párbajokhoz helyi Elo-ranglistával. A modellek lehetnek felhős API-k (saját kulccsal), helyi szerverek (pl. Ollama) vagy böngészőbeli motorok; a demómodellek offline működnek. Az adatok a localStorage-ban maradnak (`arena-ff-v1`); a kérések közvetlenül a böngészőből mennek az általad beállított szolgáltatóhoz. Román és angol nyelvű felület. Licenc: MIT (lásd LICENSE).
+Az ARENA egy egyfájlos HTML-alkalmazás MI-modellek közötti vak, közvetlen párbajokhoz helyi Elo-ranglistával. A modellek lehetnek felhős API-k (saját kulccsal), helyi szerverek (pl. Ollama) vagy böngészőbeli motorok; a demómodellek offline működnek. Az adatok a localStorage-ban maradnak (`arena-ff-v1`); a kérések közvetlenül a böngészőből mennek az általad beállított szolgáltatóhoz. Román és angol nyelvű felület. Licenc: Apache-2.0 (lásd LICENSE).
 
 Audit: 2026-10-10 (2. forduló: 2026-10-11, alapértelmezés szerint kikapcsolt felhőmodellek, export kulcsokkal/kulcsok nélkül) — ellenőrizve a kód (hálózati kérések, az importált állapot szanálása, a válaszok megjelenítése textContent-en keresztül), a hozzáférhetőség (axe: kontraszt javítva) és a működés (párbaj demómodellekkel, lapok). A böngészőbeli motorok (WebLLM/Transformers.js) opcionálisak, és csak kérésre töltődnek be a `vendor/` mappából.

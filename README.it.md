@@ -113,7 +113,7 @@ Scarica `index.html` e aprilo in un browser. I modelli dimostrativi funzionano c
 
 ## Licenza
 
-MIT per il codice e la struttura dell'applicazione — vedi il file `LICENSE`. Le eventuali librerie di terze parti incluse nel file mantengono le proprie licenze.
+Apache-2.0 per il codice e la struttura dell'applicazione — vedi il file `LICENSE`. Le eventuali librerie di terze parti incluse nel file mantengono le proprie licenze.
 
 ## Autore
 
@@ -121,6 +121,6 @@ Alexio — Alexandru-Ionuț Chiuță, contatto: alexio@trom.tf.
 
 ## Riepilogo
 
-ARENA è un'applicazione HTML in un unico file per duelli alla cieca testa a testa tra modelli di IA con una classifica Elo locale. I modelli possono essere API cloud (la tua chiave), server locali (ad es. Ollama) o motori nel browser; i modelli dimostrativi funzionano offline. I dati restano in localStorage (`arena-ff-v1`); le richieste vanno direttamente dal browser al provider che configuri. Interfaccia in 8 lingue. Licenza: MIT (vedi LICENSE).
+ARENA è un'applicazione HTML in un unico file per duelli alla cieca testa a testa tra modelli di IA con una classifica Elo locale. I modelli possono essere API cloud (la tua chiave), server locali (ad es. Ollama) o motori nel browser; i modelli dimostrativi funzionano offline. I dati restano in localStorage (`arena-ff-v1`); le richieste vanno direttamente dal browser al provider che configuri. Interfaccia in 8 lingue. Licenza: Apache-2.0 (vedi LICENSE).
 
 Audit: 2026-10-10 (round 2: 2026-10-11, modelli cloud disattivati per impostazione predefinita, esportazione con/senza chiavi) — verificati il codice (richieste di rete, sanificazione dello stato importato, resa delle risposte tramite textContent), l'accessibilità (axe: contrasto corretto) e il funzionamento (duello con modelli dimostrativi, schede). I motori nel browser (WebLLM/Transformers.js) sono facoltativi e vengono caricati da `vendor/` solo su richiesta.

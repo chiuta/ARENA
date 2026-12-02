@@ -113,7 +113,7 @@ Descarga `index.html` y ábrelo en un navegador. Los modelos de demostración fu
 
 ## Licencia
 
-MIT para el código y la estructura de la aplicación — consulta el archivo `LICENSE`. Las posibles bibliotecas de terceros incluidas en el archivo conservan sus propias licencias.
+Apache-2.0 para el código y la estructura de la aplicación — consulta el archivo `LICENSE`. Las posibles bibliotecas de terceros incluidas en el archivo conservan sus propias licencias.
 
 ## Autor
 
@@ -121,6 +121,6 @@ Alexio — Alexandru-Ionuț Chiuță, contacto: alexio@trom.tf.
 
 ## Resumen
 
-ARENA es una aplicación HTML de un único archivo para duelos a ciegas cara a cara entre modelos de IA con una clasificación Elo local. Los modelos pueden ser API en la nube (tu propia clave), servidores locales (p. ej. Ollama) o motores en el navegador; los modelos de demostración funcionan sin conexión. Los datos permanecen en localStorage (`arena-ff-v1`); las solicitudes van directamente del navegador al proveedor que configures. Interfaz en 8 idiomas. Licencia: MIT (véase LICENSE).
+ARENA es una aplicación HTML de un único archivo para duelos a ciegas cara a cara entre modelos de IA con una clasificación Elo local. Los modelos pueden ser API en la nube (tu propia clave), servidores locales (p. ej. Ollama) o motores en el navegador; los modelos de demostración funcionan sin conexión. Los datos permanecen en localStorage (`arena-ff-v1`); las solicitudes van directamente del navegador al proveedor que configures. Interfaz en 8 idiomas. Licencia: Apache-2.0 (véase LICENSE).
 
 Auditoría: 2026-10-10 (ronda 2: 2026-10-11, modelos en la nube desactivados por defecto, exportación con/sin claves) — verificado el código (solicitudes de red, saneamiento del estado importado, representación de las respuestas mediante textContent), la accesibilidad (axe: contraste corregido) y el funcionamiento (duelo con modelos de demostración, pestañas). Los motores en el navegador (WebLLM/Transformers.js) son opcionales y solo se cargan desde `vendor/` bajo petición.
