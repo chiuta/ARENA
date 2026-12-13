@@ -1,5 +1,9 @@
 # Jurnal de modificări
 
+## 2.3.5 — 2026-12-13
+
+- Securitate: cheile din sesiune și din seif se reatașează doar modelului cu aceeași destinație (un fișier importat nu mai poate redirecționa cheia); SEO: canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml.
+
 ## 2.3.3 — 2026-11-19
 
 - Cu stocarea blocată în browser (cookie-uri și date de site interzise, WebView fără stocare), aplicația pornește acum: kitul 1.8.1 pune în loc o stocare în memorie, valabilă până la închiderea paginii; înainte, ecranul rămânea aproape gol cu eroarea „S is not defined” (verificat pe pagina încărcată cu `localStorage` care aruncă `SecurityError`: aceeași cantitate de conținut ca în modul normal, fără erori)
