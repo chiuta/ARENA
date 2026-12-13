@@ -1,5 +1,10 @@
 # Jurnal de modificări
 
+## Neversionat — 2026-12-13
+
+- Evaluare: buton „Încarcă prompturi din fișier…” (.txt/.csv/.md, max. 1 MB) și avertisment când setul depășește 200 de prompturi (8 limbi)
+- Teste: încărcare din fișier, avertisment de trunchiere, paritate i18n
+
 ## 2.3.5 — 2026-12-13
 
 - Securitate: cheile din sesiune și din seif se reatașează doar modelului cu aceeași destinație (un fișier importat nu mai poate redirecționa cheia); SEO: canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml.

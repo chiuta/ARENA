@@ -114,6 +114,17 @@ if (AXE) {
   const ax = await page.evaluate(async () => (await axe.run(document, {resultTypes: ['violations']})).violations.map(v => v.id + ':' + v.nodes.map(n => n.target.join(' ')).slice(0, 3).join('|')));
   ok(ax.length === 0, 'axe 0 violări (Evaluare)', ax);
 }
+// [improve-2026-12] încărcare prompturi din fișier + avertisment la trunchiere (>200)
+{ const os = await import('node:os'); const f = path.join(os.tmpdir(), 'arena-prompts-' + process.pid + '.txt');
+  fs.writeFileSync(f, Array.from({length: 205}, (_, i) => 'prompt ' + (i + 1)).join('\n'));
+  await ck(page, '[data-tab=eval]'); await ck(page, '#ev-new'); await page.setInputFiles('#ev-file', f); await page.waitForTimeout(300);
+  ok((await page.inputValue('#ev-items')).split('\n').length === 205, 'ev-load: textul fișierului ajunge în editor');
+  ok((await page.inputValue('#ev-name')).startsWith('arena-prompts-'), 'ev-load: numele setului din numele fișierului');
+  await ck(page, '#ev-save'); await page.waitForTimeout(200);
+  ok(/205/.test(await page.textContent('#toast')), 'salvare >200 prompturi: avertisment de trunchiere');
+  fs.unlinkSync(f);
+  const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+  ok(['ro','en','fr','it','es','pt','hu','de'].every(l => new RegExp('\\n' + l + ':\\{ev_load:"').test(html)), 'ev_load în toate cele 8 limbi'); }
 await page.setViewportSize({width: 360, height: 740});
 ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'fără depășire orizontală 360px');
 ok(errs.length === 0, 'fără pageerror', errs);
