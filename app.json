@@ -31,13 +31,13 @@
   "storageKeys": [
     "arena-ff-v1"
   ],
-  "sizeBytes": 1012221,
-  "sha256": "a6fec0b9b6104ec0b5652a6c80c05832f61f0c070b3751876af90525550c047f",
+  "sizeBytes": 1014659,
+  "sha256": "3fa278021a9f3f000618608da6f27a5501c3be49c4754a9b7ff06aeb71014083",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "'self' 'wasm-unsafe-eval' sha256×12",
+      "script-src": "'self' 'wasm-unsafe-eval' sha256×13",
       "style-src": "'unsafe-inline'",
       "img-src": "'self' data: blob:",
       "font-src": "data:",

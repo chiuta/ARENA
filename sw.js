@@ -1,9 +1,11 @@
 /* fff-pwa v1 · generat de fff-kit/pwa/pwa.mjs · fără cereri externe, fără importScripts */
 'use strict';
 var SLUG = "arena", VERSION = "2.3.5";
-var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION;   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
+var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION + '.u1';   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
 var SHELL = ['./vendor/transformers@4.2.0/transformers.min.js', './vendor/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/ort-wasm-simd-threaded.asyncify.mjs', './vendor/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/ort-wasm-simd-threaded.mjs', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
+/*fff-upd*/self.addEventListener('message',function(e){if(e.data&&(e.data==='SKIP_WAITING'||e.data.type==='SKIP_WAITING'))self.skipWaiting();});
+self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method==='GET'&&u.origin===self.location.origin&&u.pathname.endsWith('/version.json')){e.stopImmediatePropagation();e.respondWith(fetch(e.request,{cache:'no-store'}));}});
 self.addEventListener('install', function (e) {
   e.waitUntil((async function () {
     var c = await caches.open(CACHE);
@@ -12,7 +14,6 @@ self.addEventListener('install', function (e) {
     await c.put('./index.html', r.clone());
     await c.put('./', r);
     await Promise.all(SHELL.map(function (u) { return c.add(new Request(u, {cache: 'reload'})).catch(function () {}); }));
-    await self.skipWaiting();
   })());
 });
 
