@@ -31,8 +31,8 @@
   "storageKeys": [
     "arena-ff-v1"
   ],
-  "sizeBytes": 1014659,
-  "sha256": "b12a9b670ebbd438b5dc9e05fd84867eda44c6163bab0ff23273f394c18ad71e",
+  "sizeBytes": 1014652,
+  "sha256": "914106b15cf2c8930765e6302fc627373199fc946427688eb2d85aeb2efbbb0c",
   "csp": {
     "present": true,
     "directives": {
