@@ -1,7 +1,7 @@
 /* fff-pwa v1 · generat de fff-kit/pwa/pwa.mjs · fără cereri externe, fără importScripts */
 'use strict';
-var SLUG = "arena", VERSION = "2.3.5";
-var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION + '.u1';   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
+var SLUG = "arena", VERSION = "2.4.0";
+var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION + '.u827c4a3d';   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
 var SHELL = ['./vendor/transformers@4.2.0/transformers.min.js', './vendor/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/ort-wasm-simd-threaded.asyncify.mjs', './vendor/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/ort-wasm-simd-threaded.mjs', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 /*fff-upd*/self.addEventListener('message',function(e){if(e.data&&(e.data==='SKIP_WAITING'||e.data.type==='SKIP_WAITING'))self.skipWaiting();});
