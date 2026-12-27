@@ -8789,7 +8789,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="app-status" content="stabilă; criptarea cu parolă a cheilor și seturile demonstrative sunt noi (2.1.0), cheile criptate neauditate">
 <meta name="app-offline" content="parțial: interfața se încarcă offline după prima vizită; modelele demo și cele din browser merg fără rețea, modelele cloud/locale cer conexiune">
 <meta name="last-updated" content="2026-12-27">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YhnnBNmbxkLcu2xG7hGViW2U8IJmiqBnrSu1hUAj3Lw=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-GrFNDtuXvNGfa2WDZFu+BCEbybuWPBYgbuKXfjupyhA=' 'sha256-Re9c3ujnxbDH496WizxJ56n+PjwsHTfcS/SIWrUpYEM=' 'sha256-h4MTQcDcbr6T+olzs1eb3hKVTHM+LUDVkWPotzVybfc=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-C1VascnU850DU1YKro1L8o6/eoPQ+xCng4R8ovqUHUg=' 'sha256-avjEI7pkgSewJ02YH+SAf8PEoaWno1mMIRvFCStpO4E=' 'sha256-fCqNTgGjo6KwZd4uPQwia4OwTOvApbO7FvsaavaEtwI=' 'sha256-cUmFOC46mTW7oLYUo1z8WwHjrnmxxOvfLpHRVJXRLKs=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src blob: data:; connect-src 'self' blob: https: http:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YhnnBNmbxkLcu2xG7hGViW2U8IJmiqBnrSu1hUAj3Lw=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-GrFNDtuXvNGfa2WDZFu+BCEbybuWPBYgbuKXfjupyhA=' 'sha256-Re9c3ujnxbDH496WizxJ56n+PjwsHTfcS/SIWrUpYEM=' 'sha256-h4MTQcDcbr6T+olzs1eb3hKVTHM+LUDVkWPotzVybfc=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-C1VascnU850DU1YKro1L8o6/eoPQ+xCng4R8ovqUHUg=' 'sha256-Rcl4qFhr7217sAeSIz0QAm40bQSFBRk2ekvM5Rp3jcw=' 'sha256-fCqNTgGjo6KwZd4uPQwia4OwTOvApbO7FvsaavaEtwI=' 'sha256-cUmFOC46mTW7oLYUo1z8WwHjrnmxxOvfLpHRVJXRLKs=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src blob: data:; connect-src 'self' blob: https: http:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="description" content="Arena fără frontiere — dueluri oarbe între modele AI, clasament Elo, totul offline-first, într-un singur fișier. Fișierul e al tău.">
 <title>Arena fără frontiere</title>
 <style>
@@ -9426,6 +9426,7 @@ const I18N = {
   confirm_reset:"Resetezi tot clasamentul Elo?",
   confirm_cloud:"Activezi acest model cloud? Promptul tău va fi trimis către {h}, fără cheie API și fără alt acord ulterior.",
   confirm_export_keys:"Incluzi cheile API în fișierul exportat? OK = cu chei (păstrează fișierul în siguranță); Anulează = export fără chei.",
+  import_confirm:"Importul înlocuiește modelele, clasamentul și istoricul. Continui? (modele / dueluri / seturi):",
   confirm_wipe:"Ștergi TOATE datele locale (modele, chei, clasament)?",
   bad_json:"Fișier JSON invalid sau în alt format.", imported:"Date importate.", exported:"Export gata.", wiped:"Date șterse.", saved:"Salvat.", need_name:"Completează numele afișat al combatantului.",
   err_stream:"Eroare: ", err_cors:"rețea/CORS blocat — serverul nu acceptă apeluri din browser, endpoint-ul e greșit sau ești offline", nostorage:"localStorage indisponibil — datele se pierd la închiderea paginii.", keys_dest:"Adresa unor modele s-a schimbat față de cea pentru care ai introdus cheia API (de exemplu după un import). Din precauție, cheile lor nu au fost reatașate: verifică adresa și reintrodu cheia.",
@@ -9487,6 +9488,7 @@ const I18N = {
   confirm_reset:"Reset the entire Elo leaderboard?",
   confirm_cloud:"Enable this cloud model? Your prompt will be sent to {h}, with no API key and no further confirmation.",
   confirm_export_keys:"Include API keys in the exported file? OK = with keys (keep the file safe); Cancel = export without keys.",
+  import_confirm:"Import replaces models, leaderboard and history. Continue? (models / duels / sets):",
   confirm_wipe:"Wipe ALL local data (models, keys, leaderboard)?",
   bad_json:"Invalid JSON file or unsupported format.", imported:"Data imported.", exported:"Export ready.", wiped:"Data wiped.", saved:"Saved.", need_name:"Enter a display name for this combatant.",
   err_stream:"Error: ", err_cors:"network/CORS blocked — the server refuses browser calls, the endpoint is wrong, or you are offline", nostorage:"localStorage unavailable — data is lost when the page closes.", keys_dest:"The address of some models is no longer the one you entered the API key for (for example after an import). As a precaution their keys were not re-attached: check the address and re-enter the key.",
@@ -9548,6 +9550,7 @@ const I18N = {
   confirm_reset:"Réinitialiser tout le classement Elo ?",
   confirm_cloud:"Activer ce modèle cloud ? Ton prompt sera envoyé à {h}, sans clé API et sans autre confirmation.",
   confirm_export_keys:"Inclure les clés API dans le fichier exporté ? OK = avec les clés (garde le fichier en lieu sûr) ; Annuler = export sans clés.",
+  import_confirm:"L’import remplace les modèles, le classement et l’historique. Continuer ? (modèles / duels / jeux) :",
   confirm_wipe:"Effacer TOUTES les données locales (modèles, clés, classement) ?",
   bad_json:"Fichier JSON invalide ou format non pris en charge.", imported:"Données importées.", exported:"Export prêt.", wiped:"Données effacées.", saved:"Enregistré.", need_name:"Saisis un nom affiché pour ce combattant.",
   err_stream:"Erreur : ", err_cors:"réseau/CORS bloqué — le serveur refuse les appels depuis le navigateur, le point d'accès est incorrect ou tu es hors ligne", nostorage:"localStorage indisponible — les données seront perdues à la fermeture de la page.", keys_dest:"L'adresse de certains modèles n'est plus celle pour laquelle tu as saisi la clé API (par exemple après un import). Par précaution, leurs clés n'ont pas été rattachées : vérifie l'adresse et saisis de nouveau la clé.",
@@ -9609,6 +9612,7 @@ const I18N = {
   confirm_reset:"Azzerare l'intera classifica Elo?",
   confirm_cloud:"Attivare questo modello cloud? Il tuo prompt sarà inviato a {h}, senza chiave API e senza ulteriore conferma.",
   confirm_export_keys:"Includere le chiavi API nel file esportato? OK = con le chiavi (conserva il file al sicuro); Annulla = esportazione senza chiavi.",
+  import_confirm:"L’importazione sostituisce modelli, classifica e cronologia. Continuare? (modelli / duelli / set):",
   confirm_wipe:"Cancellare TUTTI i dati locali (modelli, chiavi, classifica)?",
   bad_json:"File JSON non valido o formato non supportato.", imported:"Dati importati.", exported:"Esportazione pronta.", wiped:"Dati cancellati.", saved:"Salvato.", need_name:"Inserisci un nome visualizzato per questo contendente.",
   err_stream:"Errore: ", err_cors:"rete/CORS bloccato — il server rifiuta le chiamate dal browser, l'endpoint è sbagliato oppure sei offline", nostorage:"localStorage non disponibile — i dati andranno persi alla chiusura della pagina.", keys_dest:"L'indirizzo di alcuni modelli non è più quello per cui hai inserito la chiave API (per esempio dopo un'importazione). Per precauzione le loro chiavi non sono state ricollegate: controlla l'indirizzo e reinserisci la chiave.",
@@ -9670,6 +9674,7 @@ const I18N = {
   confirm_reset:"¿Restablecer toda la clasificación Elo?",
   confirm_cloud:"¿Activar este modelo en la nube? Tu prompt se enviará a {h}, sin clave API y sin otra confirmación.",
   confirm_export_keys:"¿Incluir las claves API en el archivo exportado? Aceptar = con claves (guarda el archivo a buen recaudo); Cancelar = exportar sin claves.",
+  import_confirm:"La importación reemplaza modelos, clasificación e historial. ¿Continuar? (modelos / duelos / conjuntos):",
   confirm_wipe:"¿Borrar TODOS los datos locales (modelos, claves, clasificación)?",
   bad_json:"Archivo JSON no válido o formato no compatible.", imported:"Datos importados.", exported:"Exportación lista.", wiped:"Datos borrados.", saved:"Guardado.", need_name:"Introduce un nombre para mostrar de este contendiente.",
   err_stream:"Error: ", err_cors:"red/CORS bloqueado — el servidor rechaza las llamadas desde el navegador, el endpoint es incorrecto o estás sin conexión", nostorage:"localStorage no disponible — los datos se perderán al cerrar la página.", keys_dest:"La dirección de algunos modelos ya no es aquella para la que introdujiste la clave API (por ejemplo, tras una importación). Por precaución, sus claves no se han vuelto a asociar: comprueba la dirección y vuelve a introducir la clave.",
@@ -9731,6 +9736,7 @@ const I18N = {
   confirm_reset:"Repor toda a classificação Elo?",
   confirm_cloud:"Ativar este modelo na nuvem? O teu prompt será enviado para {h}, sem chave API e sem nova confirmação.",
   confirm_export_keys:"Incluir as chaves API no ficheiro exportado? OK = com chaves (guarda o ficheiro em segurança); Cancelar = exportar sem chaves.",
+  import_confirm:"A importação substitui modelos, classificação e histórico. Continuar? (modelos / duelos / conjuntos):",
   confirm_wipe:"Apagar TODOS os dados locais (modelos, chaves, classificação)?",
   bad_json:"Ficheiro JSON inválido ou formato não suportado.", imported:"Dados importados.", exported:"Exportação pronta.", wiped:"Dados apagados.", saved:"Guardado.", need_name:"Preenche o nome apresentado deste combatente.",
   err_stream:"Erro: ", err_cors:"rede/CORS bloqueado — o servidor recusa chamadas a partir do navegador, o endpoint está errado ou estás offline", nostorage:"localStorage indisponível — os dados perdem-se ao fechar a página.", keys_dest:"O endereço de alguns modelos já não é aquele para o qual introduziste a chave API (por exemplo, após uma importação). Por precaução, as chaves deles não foram reassociadas: verifica o endereço e volta a introduzir a chave.",
@@ -9792,6 +9798,7 @@ const I18N = {
   confirm_reset:"Die gesamte Elo-Rangliste zurücksetzen?",
   confirm_cloud:"Dieses Cloud-Modell aktivieren? Dein Prompt wird an {h} gesendet, ohne API-Schlüssel und ohne weitere Bestätigung.",
   confirm_export_keys:"API-Schlüssel in die exportierte Datei aufnehmen? OK = mit Schlüsseln (Datei sicher aufbewahren); Abbrechen = Export ohne Schlüssel.",
+  import_confirm:"Der Import ersetzt Modelle, Rangliste und Verlauf. Fortfahren? (Modelle / Duelle / Sets):",
   confirm_wipe:"ALLE lokalen Daten löschen (Modelle, Schlüssel, Rangliste)?",
   bad_json:"Ungültige JSON-Datei oder nicht unterstütztes Format.", imported:"Daten importiert.", exported:"Export bereit.", wiped:"Daten gelöscht.", saved:"Gespeichert.", need_name:"Gib einen Anzeigenamen für diesen Kontrahenten ein.",
   err_stream:"Fehler: ", err_cors:"Netzwerk/CORS blockiert — der Server lehnt Browser-Aufrufe ab, der Endpunkt ist falsch oder du bist offline", nostorage:"localStorage nicht verfügbar — die Daten gehen beim Schließen der Seite verloren.", keys_dest:"Die Adresse einiger Modelle ist nicht mehr die, für die du den API-Schlüssel eingegeben hast (zum Beispiel nach einem Import). Vorsichtshalber wurden ihre Schlüssel nicht wieder zugeordnet: Prüfe die Adresse und gib den Schlüssel erneut ein.",
@@ -9853,6 +9860,7 @@ const I18N = {
   confirm_reset:"Visszaállítod a teljes Elo-ranglistát?",
   confirm_cloud:"Bekapcsolod ezt a felhőmodellt? A promptod a(z) {h} felé kerül elküldésre, API-kulcs és további megerősítés nélkül.",
   confirm_export_keys:"Belefoglalod az API-kulcsokat az exportált fájlba? OK = kulcsokkal (a fájlt őrizd biztonságban); Mégse = export kulcsok nélkül.",
+  import_confirm:"Az importálás lecseréli a modelleket, a ranglistát és az előzményeket. Folytatod? (modellek / párbajok / készletek):",
   confirm_wipe:"Törlöd az ÖSSZES helyi adatot (modellek, kulcsok, ranglista)?",
   bad_json:"Érvénytelen JSON-fájl vagy nem támogatott formátum.", imported:"Adatok importálva.", exported:"Az export kész.", wiped:"Adatok törölve.", saved:"Elmentve.", need_name:"Add meg a versenyző megjelenített nevét.",
   err_stream:"Hiba: ", err_cors:"hálózat/CORS letiltva — a szerver nem fogad böngészőből érkező hívásokat, a végpont hibás, vagy offline vagy", nostorage:"A localStorage nem érhető el — az adatok az oldal bezárásakor elvesznek.", keys_dest:"Néhány modell címe már nem az, amelyhez az API-kulcsot megadtad (például egy importálás után). Elővigyázatosságból a kulcsaikat nem rendeltük vissza: ellenőrizd a címet, és add meg újra a kulcsot.",
@@ -10371,7 +10379,7 @@ const KVault=new KV.Vault(SKEY+"-vault");
 let KVctl=null;
 /* copia de siguranță necriptată din kit (FFF.bundle.export fără parolă) nu poartă cheile API; cea criptată le păstrează */
 if(window.FFF&&FFF.bundle&&FFF.bundle.redact)FFF.bundle.redact(function(k,v){
-  if(k===SKEY+"-vault")return "";
+  if(k===SKEY+"-vault")return v;   /* plicul e deja criptat AES-GCM; un șir gol ar distruge cheile la restaurare */
   if(k!==SKEY)return v;
   try{const o=JSON.parse(v);if(o&&Array.isArray(o.models))o.models.forEach(m=>{if(m&&m.apiKey)m.apiKey="";});return JSON.stringify(o);}catch(e){return "";}
 });
@@ -11321,10 +11329,13 @@ $("io-import").onclick=()=>$("io-file").click();
 $("io-file").onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
-  r.onload=()=>{try{
-    const j=JSON.parse(r.result);
-    const sj=sanitizeState(j);if(!sj)throw new Error("format");
-    S=sj;if(!S.models.length)S.models=defaultModels();LANG=LANGS.includes(S.lang)?S.lang:"ro";saveState();
+  r.onload=async()=>{try{
+    const sj=sanitizeState(JSON.parse(r.result));if(!sj||!sj.models.length)throw new Error("format");   /* fără modele valide: nu înlocuim nimic cu cele demo */
+    const msg=t("import_confirm")+" "+sj.models.length+" / "+(sj.history||[]).length+" / "+(sj.sets||[]).length;
+    if(!(await ask(msg,true)))return;
+    if(KVault.exists()&&!KVault.unlocked()&&!(await KV.unlock(KVault,KVad)))return;   /* altfel cheile din seif s-ar pierde */
+    const cur=keysOut(S.models);sj.models.forEach(m=>{if(!m.apiKey){const v=keyFor(cur,m);if(v)m.apiKey=v;}});   /* export fără chei: păstrăm cheile existente, doar pentru aceeași destinație */
+    S=sj;LANG=LANGS.includes(S.lang)?S.lang:"ro";saveState();
     applyLang();renderModels();renderCatalog();renderBoard();fillCmpSelects();renderSuggest();
     toast(t("imported"));
   }catch(err){toast(t("bad_json"));}};
