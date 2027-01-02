@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 2.4.3 · **Last updated:** 2026-12-27
+**Version:** 2.5.0 · **Last updated:** 2027-01-02
 
 Interface languages: **Română, English, Français, Italiano, Español, Português (PT), Deutsch, Magyar**
 
@@ -72,6 +72,7 @@ In **Settings → Your data** there is a "Password protection" card. **Off by de
 - **Honest limits:** the component is small and **has not been audited by a third party**; the password cannot be recovered (if you forget it, enter the keys again); it does not protect against a malicious script or extension running in the page while the keys are unlocked; a short password can be guessed offline. If you tick "Include API keys" in the export, the keys leave the vault in clear text in that file: your choice and your responsibility. The card's text exists in Romanian and English (other languages fall back to English).
 - Tests: `node tests/keyvault-core.test.mjs` and `node tests/keyvault-ui.test.mjs`.
 - Languages: the card and dialogs are available in all 8 interface languages (RO and EN written by hand; FR/IT/ES/PT/DE/HU are **machine translations, not verified by native speakers**). Test: `node tests/keyvault-i18n.test.mjs`.
+- **Since 2.5.0:** password change (the vault is re-encrypted with a new salt and key; the old envelope is also removed from the history), "Forgot password" (deletes the vault and the keys, no recovery), the password is asked before the first call to a network provider while the vault is locked (demo, in-browser and local models never ask), and the option is switched off with an explanation on pages without `crypto.subtle`. The kit history ("time machine") and sync no longer carry API keys in any mode; old snapshots are rewritten without keys. **Limit:** it protects stored data, not against a malicious script in the page nor a compromised computer while the vault is unlocked; deleting in the browser does not guarantee overwriting on disk. Test: `node tests/keyvault-flow.test.mjs`.
 
 ## Demo prompt sets in Romanian (since 2.1.0)
 

@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "arena",
   "name": "Arena fără frontiere",
-  "version": "2.4.3",
-  "updated": "2026-12-27",
+  "version": "2.5.0",
+  "updated": "2027-01-02",
   "description": "Arena fără frontiere — dueluri oarbe între modele AI, clasament Elo, totul offline-first, într-un singur fișier. Fișierul e al tău.",
   "egress": [
     {
@@ -22,6 +22,7 @@
   "permissions": [
     "clipboard",
     "serviceWorker",
+    "indexedDB",
     "localStorage",
     "Web Crypto",
     "WebGL",
@@ -31,8 +32,8 @@
   "storageKeys": [
     "arena-ff-v1"
   ],
-  "sizeBytes": 1027797,
-  "sha256": "c0ddb1ded486a1fe424936af92fab5063c65d5a450ad2d40bdd10004e50bd3f7",
+  "sizeBytes": 1048203,
+  "sha256": "bd71e5d8d93764e623a5f6bf19fab65ddbf0a1c7f5a4b22982f86f6e5febb48a",
   "csp": {
     "present": true,
     "directives": {

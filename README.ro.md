@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 2.4.3 · **Ultima actualizare:** 2026-12-27
+**Versiune:** 2.5.0 · **Ultima actualizare:** 2027-01-02
 
 Limbile interfeței: **Română, English, Français, Italiano, Español, Português (PT), Deutsch, Magyar**
 
@@ -72,6 +72,7 @@ Descarcă `index.html` și deschide-l în browser. Modelele demo funcționează 
 - **Limite spuse deschis:** componenta e mică și **nu a fost auditată de un terț**; parola nu se poate recupera (dacă o uiți, reintroduci cheile); nu protejează împotriva unui script rău-intenționat sau a unei extensii care rulează în pagină cât timp cheile sunt deblocate; o parolă scurtă poate fi ghicită offline. Dacă bifezi „Include cheile API” la export, cheile ies din seif în clar în acel fișier: alegerea și responsabilitatea ta. Textele cardului există în română și engleză (celelalte limbi folosesc engleza).
 - Teste: `node tests/keyvault-core.test.mjs` și `node tests/keyvault-ui.test.mjs`.
 - Limbi: cardul și dialogurile există în toate cele 8 limbi ale interfeței (RO și EN scrise de mână; FR/IT/ES/PT/DE/HU sunt **traduceri automate, neverificate de vorbitori nativi**). Test: `node tests/keyvault-i18n.test.mjs`.
+- **Din 2.5.0:** schimbarea parolei (seiful e recriptat cu sare și cheie noi; plicul vechi e scos și din istoric), „Am uitat parola” (șterge seiful și cheile, fără recuperare), parola cerută înaintea primului apel către un furnizor din rețea când seiful e blocat (modelele demonstrative, cele din browser și cele locale nu o cer), opțiune dezactivată cu explicație pe paginile fără `crypto.subtle`. Istoricul („mașina timpului”) și sincronizarea kitului nu mai poartă chei API în niciun mod; instantaneele vechi sunt rescrise fără chei. **Limită:** protejează datele stocate, nu de un script rău-intenționat din pagină și nici de un calculator compromis cât timp seiful e deblocat; ștergerea din browser nu garantează suprascrierea pe disc. Test: `node tests/keyvault-flow.test.mjs`.
 
 ## Seturi demonstrative de prompturi în română (din 2.1.0)
 

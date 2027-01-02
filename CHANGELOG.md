@@ -1,5 +1,19 @@
 # Jurnal de modificări
 
+## 2.5.0 — 2027-01-02
+
+Protecția cu parolă a cheilor API exista din 2.1.0 (seif AES-256-GCM, cheie derivată cu PBKDF2-SHA256, 600 000 de iterații, sare de 16 octeți, IV de 12 octeți la fiecare scriere). Versiunea aceasta completează ce lipsea:
+
+- **Schimbarea parolei**: se cere parola actuală, apoi cea nouă (cu confirmare); seiful e recriptat cu sare și cheie noi, plicul nou e verificat prin decriptare și abia apoi îl înlocuiește pe cel vechi. Cu parola veche greșită nu se modifică nimic.
+- **„Am uitat parola”**: spune clar că nu există recuperare și, după confirmare, șterge seiful și toate cheile API; modelele, clasamentul și istoricul duelurilor rămân.
+- **Parola se cere înaintea primului apel către un furnizor din rețea** când seiful e blocat (duel, comparație, seturi, test), într-o singură fereastră și pentru apeluri simultane. „Anulează” lasă apelul să plece fără chei (modelele fără cheie merg mai departe). Modelele demonstrative, cele din browser și cele locale (Ollama, localhost) nu cer niciodată parola.
+- **Pagini fără `crypto.subtle`** (http simplu): „Activează protecția” e dezactivat, cu explicație în card, în loc de o eroare la apăsare.
+- **Istoricul („mașina timpului”) și sincronizarea kitului nu mai poartă chei API**, în niciun mod. Până acum, fără parolă și fără „numai sesiune”, starea intra în instantaneele din IndexedDB și în sincronizare cu tot cu chei în clar, iar instantaneele făcute înainte de activarea seifului le păstrau. Acum starea pleacă spre ele fără chei; instantaneele vechi sunt rescrise fără chei la pornire și la activare; la schimbarea parolei, la dezactivare și la ștergerea seifului dispar din istoric și plicurile vechi. În modul fără parolă, restaurarea din istoric, sincronizarea și copia necriptată păstrează cheile de pe dispozitiv (doar pentru aceeași destinație).
+- Textul cardului nu mai spune că, fără parolă, cheile ar fi „obscurizate”: sunt text simplu. Limita e rescrisă în cele 8 limbi (fr/it/es/pt/de/hu: traduceri automate, neverificate de vorbitori nativi).
+- Test nou: `tests/keyvault-flow.test.mjs` (79 de verificări), cu un vector PBKDF2 + AES-GCM produs independent în Python (`hashlib` și `cryptography`) și cu plicurile aplicației deschise independent de OpenSSL din Node.
+
+Limite: protecția acoperă datele stocate (stocarea browserului, copii, istoric), nu un script rău-intenționat sau o extensie din pagină și nici un calculator compromis cât timp seiful e deblocat, când cheile sunt în memorie. Parola uitată înseamnă chei pierdute. Ștergerea și rescrierea din browser nu garantează suprascrierea fizică pe disc. Cu seiful blocat aplicația nu știe ce modele au cheie, deci întreabă parola la orice model din rețea. O cheie introdusă cât timp seiful e blocat stă doar în memorie până la deblocare. Fișierele exportate mai demult (exportul cu „Include cheile API”, copii necriptate vechi) nu sunt atinse. Sincronizarea reală între două dispozitive nu a fost rulată: s-a verificat doar că sursa ei de date nu mai conține chei. Componenta nu a fost auditată de un terț; verificat doar în Chromium.
+
 ## 2.4.3 — 2026-12-27
 
 - Import cu confirmare care păstrează cheile; copia necriptată nu mai golește seiful
